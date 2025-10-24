@@ -54,7 +54,8 @@ public class OrderService {
             }
 
             // consulta produto
-            ResponseEntity<ProductOut> resp = productController.findById(it.idProduct());
+            ResponseEntity<ProductOut> resp = productController.findById(idAccount, it.idProduct());
+
             if (resp == null || !resp.getStatusCode().is2xxSuccessful() || resp.getBody() == null) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Product does not exist: " + it.idProduct());
             }
